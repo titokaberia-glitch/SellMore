@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
+
+  --color-bg-main: #f8fafc;
+  --color-bg-card: #ffffff;
+  --color-text-main: #0f172a;
+  --color-text-muted: #64748b;
+  --color-border-main: #f1f5f9;
+}
+
+.dark {
+  --color-bg-main: #020617;
+  --color-bg-card: #0f172a;
+  --color-text-main: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-border-main: #1e293b;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-bg-main)] text-[var(--color-text-main)] font-sans antialiased transition-colors duration-300;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[var(--color-bg-card)]/80 backdrop-blur-md border border-[var(--color-border-main)] shadow-sm;
+  }
+  
+  .card-base {
+    @apply bg-[var(--color-bg-card)] text-[var(--color-text-main)] shadow-sm border border-[var(--color-border-main)];
+  }
+  
+  .gradient-emerald {
+    @apply bg-gradient-to-br from-emerald-500 to-teal-600;
+  }
+  
+  .gradient-blue {
+    @apply bg-gradient-to-br from-blue-500 to-indigo-600;
+  }
+  
+  .gradient-orange {
+    @apply bg-gradient-to-br from-orange-400 to-pink-500;
+  }
+
+  .gradient-purple-blue {
+    @apply bg-gradient-to-br from-indigo-600 to-purple-600;
+  }
+  
+  .nav-item-active {
+    @apply text-emerald-600 bg-emerald-50;
+  }
+}
